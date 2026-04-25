@@ -7,15 +7,14 @@ dotenv.config();
 
 const app = express();
 
-// Middleware
+// CORS — yeh exact code daalo
 app.use(cors({
-  origin: [
-    process.env.CLIENT_URL,
-    "https://zerodha-trading-platform-snowy.vercel.app",
-    "http://localhost:5173"
-  ],
+  origin: function(origin, callback) {
+    callback(null, true);
+  },
   credentials: true
 }));
+
 app.use(express.json());
 
 // Routes
@@ -25,12 +24,10 @@ app.use("/api/trade", require("./routes/tradeRoutes"));
 app.use("/api/portfolio", require("./routes/portfolioRoutes"));
 app.use("/api/wallet", require("./routes/walletRoutes"));
 
-// Health check
 app.get("/", (req, res) => res.json({ message: "Zerodha Clone API Running ✅" }));
 
-// MongoDB Connection
 mongoose
-  .connect(process.env.MONGO_URI || "mongodb://localhost:27017/zerodha_clone")
+  .connect(process.env.MONGO_URI)
   .then(() => {
     console.log("✅ MongoDB Connected");
     app.listen(process.env.PORT || 5000, () =>
