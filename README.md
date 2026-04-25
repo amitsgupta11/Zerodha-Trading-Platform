@@ -2,6 +2,10 @@
 
 A production-ready stock trading platform clone built with MongoDB, Express, React, and Node.js.
 
+
+
+Live Demo:- https://zerodha-trading-platform-snowy.vercel.app/
+
 ## Features
 - JWT Authentication (Signup, Login, Logout)
 - Real-time stock price simulation (25 NSE stocks)
